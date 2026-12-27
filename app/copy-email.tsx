@@ -3,8 +3,8 @@
 import { CheckIcon } from "@solar-icons/react/linear/check";
 import { CopyIcon } from "@solar-icons/react/linear/copy";
 import { useEffect, useState } from "react";
+import { IconButton } from "yahha-ui";
 import { email } from "./portfolio";
-import { Action } from "./sketches";
 import { type LocaleProps, strings } from "./strings";
 
 export function CopyEmail({ locale }: LocaleProps) {
@@ -27,19 +27,18 @@ export function CopyEmail({ locale }: LocaleProps) {
 
   return (
     <>
-      <Action
-        variant="tertiary"
+      <IconButton
+        variant="ghost"
         aria-label={t.copyEmail}
         title={t.copyEmail}
         onClick={copy}
-        className="icon-link"
       >
         {feedback === t.copied ? (
           <CheckIcon size={22} />
         ) : (
           <CopyIcon size={22} />
         )}
-      </Action>
+      </IconButton>
       <output className="copy-status">{feedback}</output>
     </>
   );

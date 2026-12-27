@@ -1,0 +1,32 @@
+[
+  {
+    "repo": "nsh-solar-icons",
+    "description": "Use Solar Icons in Native Shell (NSH) apps",
+    "language": "Rust"
+  },
+  {
+    "repo": "nsh-aincrad",
+    "description": "NSH native module for reading media sessions",
+    "language": "Rust"
+  },
+  {
+    "repo": "order-service",
+    "description": "NestJS service for order management using RabbitMQ",
+    "language": "TypeScript"
+  },
+  {
+    "repo": "stock-sync",
+    "description": "Offline-capable inventory sync app that queues failed product changes in IndexedDB and lets users retry or discard local operations later",
+    "language": "TypeScript"
+  },
+  {
+    "repo": "nest-prisma-8",
+    "description": "A NestJS API starter exploring the integration of Prisma ORM 8",
+    "language": "TypeScript"
+  },
+  {
+    "repo": "melisearch-cdc",
+    "description": "A Rust + React monorepo demonstrating how to keep a Meilisearch index synchronized with PostgreSQL using Change Data Capture (CDC)",
+    "language": "Rust"
+  }
+]

@@ -1,11 +1,12 @@
 "use client";
 
+import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr/Briefcase";
 import { AddIcon } from "@solar-icons/react/linear/add";
 import { MinusIcon } from "@solar-icons/react/linear/minus";
-import { SketchAccordion, SketchSection, SketchText } from "blackchalk";
 import { useState } from "react";
+import { Accordion, Badge, Heading } from "yahha-ui";
+import { Button } from "~/components/yan/button";
 import { experience } from "./portfolio";
-import { AccordionTitle, Action, TechStack } from "./sketches";
 import { type LocaleProps, strings } from "./strings";
 
 export function Experience({ locale }: LocaleProps) {
@@ -13,45 +14,51 @@ export function Experience({ locale }: LocaleProps) {
   const [all, setAll] = useState(false);
   const jobs = all ? experience : experience.slice(0, 3);
   return (
-    <SketchSection
-      style={{ marginBottom: 0 }}
+    <section
       id={t.ids.experience}
-      className="page-section"
+      className="page-section experience"
       aria-labelledby="experience-heading"
     >
-      <SketchText variant="title" id="experience-heading">
+      <Heading level={2} id="experience-heading">
+        <BriefcaseIcon className="doodle" weight="duotone" aria-hidden="true" />
         {t.nav.experience}
-      </SketchText>
-      <SketchAccordion
+      </Heading>
+      <Accordion
         id="jobs"
-        className="jobs"
-        type="multiple"
+        classNames={{ trigger: "accordion-trigger" }}
+        appearance="soft"
+        multiple
         items={jobs.map(({ company, role, period, description, stack }) => ({
           value: period[locale],
           title: (
-            <AccordionTitle>
-              <span className="job">
-                <SketchText as="span" variant="heading">
-                  {company}
-                </SketchText>
-                <span>{role[locale]}</span>
-                <span className="job-period">{period[locale]}</span>
-              </span>
-            </AccordionTitle>
+            <span className="job">
+              <strong>{company}</strong>
+              <span>{role[locale]}</span>
+              <span className="job-period">{period[locale]}</span>
+            </span>
           ),
           content: (
             <div className="job-detail">
-              <ul className="description">
+              <ul>
                 {description[locale].map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <TechStack items={stack} />
+              <div className="stack">
+                {stack.map((item) => (
+                  <Badge tone="accent" key={item}>
+                    {item}
+                  </Badge>
+                ))}
+              </div>
             </div>
           ),
         }))}
       />
-      <Action
+      <Button
+        type="button"
+        variant="outline"
+        intensity="subtle"
         className="history-button"
         aria-expanded={all}
         aria-controls="jobs"
@@ -59,11 +66,14 @@ export function Experience({ locale }: LocaleProps) {
           if (all) document.getElementById(t.ids.experience)?.scrollIntoView();
           setAll(!all);
         }}
-        fill="none"
-        endIcon={all ? <MinusIcon size={20} /> : <AddIcon size={20} />}
       >
         {all ? t.showLess : `${t.viewJobsAll} (${experience.length})`}
-      </Action>
-    </SketchSection>
+        {all ? (
+          <MinusIcon aria-hidden="true" />
+        ) : (
+          <AddIcon aria-hidden="true" />
+        )}
+      </Button>
+    </section>
   );
 }

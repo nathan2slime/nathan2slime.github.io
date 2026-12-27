@@ -1,45 +1,3 @@
-import { AltArrowDownIcon } from "@solar-icons/react/linear/alt-arrow-down";
-import {
-  SketchBadge,
-  SketchButton,
-  type SketchButtonProps,
-  SketchText,
-} from "blackchalk";
-import type { ReactNode, Ref } from "react";
-
-type ActionProps = SketchButtonProps & {
-  hrefLang?: string;
-  ref?: Ref<HTMLElement>;
-};
-
-export function Action({ style, ...props }: ActionProps) {
-  return (
-    <SketchButton
-      {...props}
-      style={{
-        textTransform: "none",
-        ...(props.variant === "tertiary" && { padding: 0 }),
-        ...style,
-      }}
-    />
-  );
-}
-
-export function Paragraph({ children }: { children: ReactNode }) {
-  return (
-    <SketchText
-      className="description"
-      size="2xs"
-      style={{
-        lineHeight: "var(--reading-height)",
-        color: "var(--reading-ink)",
-      }}
-    >
-      {children}
-    </SketchText>
-  );
-}
-
 export function Underline() {
   return (
     <svg
@@ -68,23 +26,17 @@ export function Rays() {
   );
 }
 
-export function AccordionTitle({ children }: { children: ReactNode }) {
+export function Marker() {
   return (
-    <span className="accordion-title">
-      {children}
-      <AltArrowDownIcon className="accordion-arrow" size={18} />
-    </span>
-  );
-}
-
-export function TechStack({ items }: { items: string[] }) {
-  return (
-    <div className="stack">
-      {items.map((item) => (
-        <SketchBadge style={{ fontSize: "inherit" }} key={item} size="sm">
-          {item}
-        </SketchBadge>
-      ))}
-    </div>
+    <svg
+      className="marker"
+      aria-hidden="true"
+      viewBox="0 0 270 36"
+      preserveAspectRatio="none"
+      fill="currentColor"
+    >
+      <path d="M3 8Q86 4 145 5L260 1L258 5L266 4L265 11L269 13L266 21L268 26L264 29Q190 29 143 32Q53 32 4 36L6 32L1 32L4 26L1 24L4 17L0 14Z" />
+      <path d="M18 5L179 2L11 7ZM269 31L140 35L244 30Z" />
+    </svg>
   );
 }

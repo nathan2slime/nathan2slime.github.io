@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { type Locale, type LocaleProps, strings } from "./strings";
-import "blackchalk/styles.css";
-import "blackchalk/fonts.css";
+import { YahhaTheme } from "./yahha-theme";
+import "yahha-ui/style.css";
 import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/caveat";
+import "./yan.css";
 import "./globals.css";
 
 export function portfolioMetadata(locale: Locale): Metadata {
@@ -28,7 +30,9 @@ export function PortfolioDocument({
           {`try { if (localStorage.getItem('sketch-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}`}
         </script>
       </head>
-      <body>{children}</body>
+      <body>
+        <YahhaTheme>{children}</YahhaTheme>
+      </body>
     </html>
   );
 }

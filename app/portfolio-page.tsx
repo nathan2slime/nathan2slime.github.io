@@ -1,288 +1,233 @@
+"use client";
+
+import { CertificateIcon } from "@phosphor-icons/react/dist/ssr/Certificate";
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr/GithubLogo";
+import { GraduationCapIcon } from "@phosphor-icons/react/dist/ssr/GraduationCap";
+import { HandWavingIcon } from "@phosphor-icons/react/dist/ssr/HandWaving";
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react/dist/ssr/PaperPlaneTilt";
+import { UserCircleIcon } from "@phosphor-icons/react/dist/ssr/UserCircle";
 import { ArrowDownIcon } from "@solar-icons/react/linear/arrow-down";
 import { ArrowUpIcon } from "@solar-icons/react/linear/arrow-up";
 import { GlobeIcon } from "@solar-icons/react/linear/globe";
 import { LetterIcon } from "@solar-icons/react/linear/letter";
 import { MapPointIcon } from "@solar-icons/react/linear/map-point";
-import {
-  SketchAccordion,
-  SketchButtonGroup,
-  SketchDivider,
-  SketchPageContainer,
-  SketchPaper,
-  SketchSection,
-  SketchSplitLayout,
-  SketchText,
-  SketchVerticalDivider,
-} from "blackchalk";
+import { Accordion, Divider, Heading, Link, Text } from "yahha-ui";
+import { Button } from "~/components/yan/button";
 import { CopyEmail } from "./copy-email";
 import { Experience } from "./experience";
 import { Header } from "./header";
 import { education, email, github, linkedin } from "./portfolio";
 import { Projects } from "./projects";
-import { AccordionTitle, Action, Paragraph, Rays, Underline } from "./sketches";
+import { RetroComputer } from "./retro-computer";
+import { Marker, Rays, Underline } from "./sketches";
 import { type LocaleProps, strings } from "./strings";
 
 function SocialLinks({ labels = false }: { labels?: boolean }) {
   return (
-    <>
-      <Action
-        as="a"
-        href={github}
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="tertiary"
-        className="icon-link"
-        aria-label="GitHub"
-      >
-        <GithubLogoIcon size={29} weight="fill" aria-hidden="true" />
+    <div className="socials">
+      <Link href={github} external aria-label="GitHub">
+        <GithubLogoIcon size={28} weight="fill" aria-hidden="true" />
         {labels && "GitHub"}
-      </Action>
-      <Action
-        as="a"
-        href={linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="tertiary"
-        className="icon-link"
-        aria-label="LinkedIn"
-      >
-        <LinkedinLogoIcon size={29} weight="fill" aria-hidden="true" />
+      </Link>
+      <Link href={linkedin} external aria-label="LinkedIn">
+        <LinkedinLogoIcon size={28} weight="fill" aria-hidden="true" />
         {labels && "LinkedIn"}
-      </Action>
-    </>
+      </Link>
+    </div>
   );
 }
 
 function Intro({ locale }: LocaleProps) {
   const t = strings[locale];
   return (
-    <SketchSection
-      style={{ marginBottom: 0 }}
-      id={t.ids.home}
-      aria-labelledby="name"
-      className="intro"
-    >
+    <section id={t.ids.home} aria-labelledby="name" className="intro">
       <div className="intro-copy">
-        <SketchText
-          variant="display"
-          id="name"
-          style={{
-            fontSize: "min(calc(var(--sketch-text-6xl) * 1.22), 14cqi)",
-          }}
-        >
+        <Text className="greeting">
+          {t.greeting}
+          <HandWavingIcon
+            className="doodle wave"
+            weight="duotone"
+            size={32}
+            aria-hidden="true"
+          />
+        </Text>
+        <Heading level={1} id="name">
           Jhonathan{" "}
           <span className="last-name">
             Moura
+            <Marker />
             <Rays />
           </span>
-        </SketchText>
-        <SketchText
-          variant="lead"
-          className="role"
-          style={{
-            fontWeight: 600,
-            fontSize:
-              "clamp(var(--sketch-text-xs), 4cqi, var(--sketch-text-md))",
-          }}
-        >
-          {t.role}
-        </SketchText>
-        <SketchButtonGroup
-          gap="var(--action-gap)"
-          className="actions"
-          aria-label={t.shortcuts}
-        >
-          <Action
-            as="a"
-            href={`#${t.ids.projects}`}
-            variant="primary"
-            size="lg"
-            endIcon={<ArrowDownIcon size={23} />}
-          >
-            {t.viewProjects}
-          </Action>
-          <Action
-            as="a"
-            href={`#${t.ids.contact}`}
-            size="lg"
-            fill="none"
-            endIcon={<LetterIcon size={21} />}
-          >
-            {t.getInTouch}
-          </Action>
-        </SketchButtonGroup>
+        </Heading>
+        <Text className="role">{t.role}</Text>
+        <nav className="actions" aria-label={t.shortcuts}>
+          <Button asChild size="lg" sfx={false}>
+            <Link href={`#${t.ids.projects}`}>
+              {t.viewProjects}
+              <ArrowDownIcon size={21} aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" intensity="subtle">
+            <Link href={`#${t.ids.contact}`}>
+              {t.getInTouch}
+              <LetterIcon size={21} aria-hidden="true" />
+            </Link>
+          </Button>
+        </nav>
         <div className="meta">
           <SocialLinks />
-          <SketchVerticalDivider
-            style={{ alignSelf: "center" }}
-            decorative
-            className="meta-divider"
-          />
-          <SketchText as="span" className="location" size="2xs">
-            <MapPointIcon size={20} />
+          <Divider orientation="vertical" decorative />
+          <span className="location">
+            <MapPointIcon size={20} aria-hidden="true" />
             {t.location}
-          </SketchText>
+          </span>
         </div>
       </div>
-    </SketchSection>
+      <RetroComputer />
+    </section>
   );
 }
 
 function About({ locale }: LocaleProps) {
   const t = strings[locale];
   return (
-    <SketchSection
-      style={{ marginBottom: 0 }}
-      className="page-section"
+    <section
+      className="page-section about"
       aria-labelledby="about-heading"
       id={t.ids.about}
     >
-      <SketchSplitLayout
-        className="about-columns"
-        gap="var(--column-gap, var(--sketch-space-20))"
-        left={
-          <div className="about">
-            <SketchText variant="title" id="about-heading">
-              {t.about}
-            </SketchText>
-            <Paragraph>{t.summary}</Paragraph>
-            <SketchText size="2xs" className="languages">
-              <GlobeIcon size={22} /> {t.languages}
-            </SketchText>
-          </div>
-        }
-        right={
-          <div className="education">
-            <SketchAccordion
-              items={[
-                {
-                  title: (
-                    <AccordionTitle>
-                      <SketchText as="span" variant="heading">
-                        {t.education}
-                      </SketchText>
-                    </AccordionTitle>
-                  ),
-                  content: (
-                    <div className="degrees">
-                      {education.map(({ school, course, period }) => (
-                        <div key={school}>
-                          <SketchText style={{ fontWeight: 700 }} size="2xs">
-                            {course[locale]}
-                          </SketchText>
-                          <SketchText
-                            size="2xs"
-                            style={{ color: "var(--sketch-accent)" }}
-                          >
-                            {school} · {period}
-                          </SketchText>
-                        </div>
-                      ))}
-                    </div>
-                  ),
-                },
-                {
-                  title: (
-                    <AccordionTitle>
-                      <SketchText as="span" variant="heading">
-                        {t.certifications}
-                      </SketchText>
-                    </AccordionTitle>
-                  ),
-                  content: (
-                    <ul className="certificates">
-                      {t.certificates.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  ),
-                },
-              ]}
-            />
-          </div>
-        }
+      <div>
+        <Heading level={2} id="about-heading">
+          <UserCircleIcon
+            className="doodle"
+            weight="duotone"
+            aria-hidden="true"
+          />
+          {t.nav.about}
+        </Heading>
+        <Text>{t.summary}</Text>
+        <Text size="sm" className="languages">
+          <GlobeIcon size={21} aria-hidden="true" /> {t.languages}
+        </Text>
+      </div>
+      <Accordion
+        appearance="soft"
+        classNames={{ trigger: "accordion-trigger" }}
+        multiple
+        items={[
+          {
+            value: "education",
+            title: (
+              <span className="qualification">
+                <GraduationCapIcon size={24} aria-hidden="true" />
+                {t.education}
+              </span>
+            ),
+            content: (
+              <div className="degrees">
+                {education.map(({ school, course, period }) => (
+                  <div key={school}>
+                    <strong>{course[locale]}</strong>
+                    <Text size="sm" tone="muted">
+                      {school} · {period}
+                    </Text>
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+          {
+            value: "certifications",
+            title: (
+              <span className="qualification">
+                <CertificateIcon size={24} aria-hidden="true" />
+                {t.certifications}
+              </span>
+            ),
+            content: (
+              <ul className="certificates">
+                {t.certificates.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ),
+          },
+        ]}
       />
-    </SketchSection>
+    </section>
   );
 }
 
 function Contact({ locale }: LocaleProps) {
   const t = strings[locale];
   return (
-    <SketchSection
-      style={{ marginBottom: 0 }}
+    <section
       className="page-section contact"
       id={t.ids.contact}
       aria-labelledby="contact-heading"
     >
-      <SketchText variant="title" id="contact-heading">
+      <Heading level={2} id="contact-heading">
+        <PaperPlaneTiltIcon
+          className="doodle"
+          weight="duotone"
+          aria-hidden="true"
+        />
         {t.nav.contact}
-      </SketchText>
+      </Heading>
       <div className="email">
-        <a href={`mailto:${email}`}>
+        <Link href={`mailto:${email}`}>
           {email}
           <Underline />
-        </a>
+        </Link>
         <CopyEmail locale={locale} />
       </div>
-      <div className="socials">
-        <SocialLinks labels />
-      </div>
-    </SketchSection>
+      <SocialLinks labels />
+    </section>
   );
 }
 
 export function Portfolio({ locale }: LocaleProps) {
   const t = strings[locale];
   return (
-    <SketchPaper>
+    <>
+      <Link className="skip-link" href="#main">
+        {t.skip}
+      </Link>
       <Header locale={locale} />
-      <SketchPageContainer
-        maxWidth={1180}
-        padding="0 var(--gutter)"
-        style={{ paddingBottom: 0 }}
-      >
-        <main>
+      <div className="container">
+        <main id="main">
           <Intro locale={locale} />
-          <SketchDivider decorative className="rule" />
-          <Projects locale={locale} />
-          <SketchDivider decorative className="rule" />
-          <Experience locale={locale} />
-          <SketchDivider decorative className="rule" />
+          <Divider decorative className="rule" />
           <About locale={locale} />
-          <SketchDivider decorative className="rule" />
+          <Divider decorative className="rule" />
+          <Projects locale={locale} />
+          <Divider decorative className="rule" />
+          <Experience locale={locale} />
+          <Divider decorative className="rule" />
           <Contact locale={locale} />
         </main>
-        <SketchDivider decorative className="rule" />
+        <Divider decorative className="rule" />
         <footer>
-          <SketchText size="2xs">
-            © {new Date().getFullYear()} Jhonathan Moura
-          </SketchText>
+          <Text size="sm">© {new Date().getFullYear()} Jhonathan Moura</Text>
           <small className="icon-credits">
-            <a href="https://www.figma.com/community/file/1166831539721848736">
+            <Link href="https://www.figma.com/community/file/1166831539721848736">
               {t.credits}
-            </a>
+            </Link>
             {" · "}
-            <a
+            <Link
               rel="license"
               href="https://creativecommons.org/licenses/by/4.0/"
             >
               CC BY 4.0
-            </a>
+            </Link>
           </small>
-          <Action
-            as="a"
-            href={`#${t.ids.home}`}
-            variant="tertiary"
-            className="more-link"
-            endIcon={<ArrowUpIcon size={23} />}
-          >
+          <Link href={`#${t.ids.home}`} className="top-link">
             {t.backToTop}
-          </Action>
+            <ArrowUpIcon size={20} aria-hidden="true" />
+          </Link>
         </footer>
-      </SketchPageContainer>
-    </SketchPaper>
+      </div>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 # Jhonathan Moura
 
-My software engineering portfolio, built with Next.js and TypeScript, is available in [Portuguese](https://nathan2slime.github.io/) and [English](https://nathan2slime.github.io/en/).
+My software engineering portfolio uses Next.js, TypeScript, Yahha UI, and Yan's [Button](https://yan.moe/r/button.json) and [Select](https://yan.moe/r/select.json) components. It's available in [Portuguese](https://nathan2slime.github.io/) and [English](https://nathan2slime.github.io/en/).
+
+The light and dark palettes live in [app/globals.css](app/globals.css). [Yahha UI](app/yahha-theme.tsx) and [Yan](app/yan.css) share those colors, including in dialogs.
 
 ## Local development
 
@@ -24,6 +26,8 @@ python3 -m http.server 8000 --directory out --bind 127.0.0.1
 
 ## Portfolio content
 
-Edit [app/portfolio.ts](app/portfolio.ts) to update projects, work experience, and education.
+Edit [app/portfolio.ts](app/portfolio.ts) to update the GitHub profile, work experience, and education. Edit [app/strings.ts](app/strings.ts) for Portuguese and English interface text.
 
-The **CV** button links to the PDF for the selected language in the [latest cveu release](https://github.com/nathan2slime/cveu/releases/latest). If the GitHub API is unavailable or the release lacks a matching PDF, the site uses the fallback link in [app/use-cv-url.ts](app/use-cv-url.ts).
+The browser loads public repositories from the GitHub API, including on GitHub Pages. Only original repositories with nonblank descriptions appear in the portfolio. The homepage highlights up to six of the most recently updated projects. The full directory supports search by name or description and filtering by language.
+
+[app/project-preview.json](app/project-preview.json) supplies the initial six cards while GitHub responds. If the request fails, visitors can retry or open the GitHub profile. Refresh the preview when changing the profile or the fallback projects.

@@ -1,24 +1,38 @@
 "use client";
 
-import { CloseIcon } from "@solar-icons/react/linear/close";
-import { DownloadMinimalisticIcon } from "@solar-icons/react/linear/download-minimalistic";
-import { GlobeIcon } from "@solar-icons/react/linear/globe";
+import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr/Briefcase";
+import { FolderOpenIcon } from "@phosphor-icons/react/dist/ssr/FolderOpen";
+import { GlobeIcon } from "@phosphor-icons/react/dist/ssr/Globe";
+import { HouseIcon } from "@phosphor-icons/react/dist/ssr/House";
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react/dist/ssr/PaperPlaneTilt";
+import { UserCircleIcon } from "@phosphor-icons/react/dist/ssr/UserCircle";
 import { HamburgerMenuIcon } from "@solar-icons/react/linear/hamburger-menu";
 import { MoonIcon } from "@solar-icons/react/linear/moon";
 import { SunIcon } from "@solar-icons/react/linear/sun";
-import {
-  SketchDivider,
-  SketchDrawer,
-  SketchDrawerClose,
-  SketchDrawerTitle,
-  SketchPageContainer,
-} from "blackchalk";
 import { useEffect, useState } from "react";
-import { Action, Underline } from "./sketches";
-import { type LocaleProps, type Section, strings } from "./strings";
-import { useCvUrl } from "./use-cv-url";
+import { IconButton, Link, Popover } from "yahha-ui";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/yan/select";
+import { Marker, Underline } from "./sketches";
+import {
+  type Locale,
+  type LocaleProps,
+  type Section,
+  strings,
+} from "./strings";
 
-const sections = Object.keys(strings.pt.ids) as Section[];
+const sections = [
+  { key: "home", Icon: HouseIcon },
+  { key: "about", Icon: UserCircleIcon },
+  { key: "projects", Icon: FolderOpenIcon },
+  { key: "experience", Icon: BriefcaseIcon },
+  { key: "contact", Icon: PaperPlaneTiltIcon },
+] as const;
 
 function toggleTheme() {
   const { dataset } = document.documentElement;
@@ -32,33 +46,37 @@ function toggleTheme() {
 
 export function Header({ locale }: LocaleProps) {
   const t = strings[locale];
-  const cvUrl = useCvUrl(locale);
-  const otherLocale = locale === "pt" ? "en" : "pt";
-  const other = strings[otherLocale];
   const [active, setActive] = useState<Section>("home");
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<"open" | "closed" | "navigating">("closed");
+
+  function changeLanguage(next: Locale) {
+    if (next === locale) return;
+    const { path, ids } = strings[next];
+    window.location.assign(active === "home" ? path : `${path}#${ids[active]}`);
+  }
 
   useEffect(() => {
-    const elements = sections.map((key) => ({
+    const elements = sections.map(({ key }) => ({
       key,
       element: document.getElementById(t.ids[key]),
     }));
+    const header = document.querySelector("header");
     function updateSection() {
+      const headerHeight = header?.offsetHeight ?? 0;
       const atEnd =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 2;
+      // Em telas altas, a seção seguinte já pode aparecer abaixo de "Sobre mim".
+      const threshold = headerHeight + Math.min(160, window.innerHeight * 0.2);
       const current = elements.findLast(
         ({ element }) =>
-          element &&
-          element.getBoundingClientRect().top <= window.innerHeight * 0.32,
+          element && element.getBoundingClientRect().top <= threshold,
       );
       // Em telas altas, duas âncoras podem levar ao mesmo fim da página.
       if (atEnd) {
         const target = elements.find(
           ({ element }) => element?.id === window.location.hash.slice(1),
         );
-        const headerHeight =
-          document.querySelector("header")?.offsetHeight ?? 0;
         setActive(
           target?.element &&
             target.element.getBoundingClientRect().top >= headerHeight - 1
@@ -80,122 +98,84 @@ export function Header({ locale }: LocaleProps) {
     };
   }, [t]);
 
-  const links = sections.map((key) => (
-    <Action
+  const links = sections.map(({ key, Icon }) => (
+    <Link
       key={key}
-      as="a"
-      variant="tertiary"
       href={`#${t.ids[key]}`}
       className="section-link"
-      style={{ fontWeight: 600 }}
       aria-current={active === key ? "location" : undefined}
-      onClick={() => setOpen(false)}
+      onClick={() => setMenu("navigating")}
     >
-      {t.nav[key]}
-      <Underline />
-    </Action>
+      <Icon weight="duotone" size={23} aria-hidden="true" />
+      <span>
+        {t.nav[key]}
+        <Underline />
+      </span>
+    </Link>
   ));
 
   return (
     <header className="site-header">
-      <SketchPageContainer
-        maxWidth={1180}
-        padding="0 var(--gutter)"
-        style={{ paddingBottom: 0 }}
-      >
-        <div className="header-row">
-          <Action
-            as="a"
-            href={`#${t.ids.home}`}
-            variant="tertiary"
-            className="wordmark"
-            aria-label={`Jhonathan Moura, ${t.nav.home}`}
+      <div className="container header-row">
+        <Link
+          href={`#${t.ids.home}`}
+          className="wordmark"
+          aria-label={`JM, Jhonathan Moura, ${t.nav.home}`}
+        >
+          {"<JM />"}
+          <Marker />
+        </Link>
+        <div className="header-actions">
+          <Select value={locale} onValueChange={changeLanguage}>
+            <SelectTrigger
+              className="language-select"
+              aria-label={`${t.siteLanguage} — ${t.languageName}`}
+              title={t.siteLanguage}
+            >
+              <GlobeIcon size={19} aria-hidden="true" />
+              <SelectValue>{locale.toUpperCase()}</SelectValue>
+            </SelectTrigger>
+            <SelectContent align="end" aria-label={t.siteLanguage}>
+              {Object.entries(strings).map(([code, language]) => (
+                <SelectItem key={code} value={code} lang={language.lang}>
+                  {language.languageName}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <IconButton
+            className="theme-button"
+            variant="ghost"
+            onClick={toggleTheme}
+            aria-label={t.toggleTheme}
+            title={t.toggleTheme}
           >
-            {"<JM />"}
-          </Action>
-          <nav className="desktop-nav" aria-label={t.mainNav}>
-            {links}
-          </nav>
-          <div className="header-actions">
-            <Action
-              as="a"
-              href={cvUrl}
-              aria-description={t.download}
-              className="cv-button"
-              fill="var(--note)"
-              endIcon={
-                <DownloadMinimalisticIcon size={19} className="download-icon" />
-              }
-            >
-              CV
-            </Action>
-            <Action
-              as="a"
-              variant="tertiary"
-              className="language-link"
-              lang={other.lang}
-              hrefLang={other.lang}
-              href={
-                active === "home"
-                  ? other.path
-                  : `${other.path}#${other.ids[active]}`
-              }
-              aria-label={other.languageName}
-              title={other.languageName}
-              startIcon={<GlobeIcon size={20} />}
-            >
-              {otherLocale.toUpperCase()}
-            </Action>
-            <Action
-              className="icon-link theme-button"
-              variant="tertiary"
-              onClick={toggleTheme}
-              aria-label={t.toggleTheme}
-            >
-              <MoonIcon className="moon-icon" size={24} />
-              <SunIcon className="sun-icon" size={25} />
-            </Action>
-            <div className="mobile-menu">
-              <SketchDrawer
-                size={300}
-                open={open}
-                onOpenChange={setOpen}
-                trigger={
-                  <Action
-                    variant="tertiary"
-                    className="icon-link"
-                    aria-label={t.openMenu}
-                  >
-                    <HamburgerMenuIcon size={26} />
-                  </Action>
-                }
+            <MoonIcon className="moon-icon" />
+            <SunIcon className="sun-icon" />
+          </IconButton>
+          <Popover
+            className="navigation-menu"
+            align="end"
+            sideOffset={12}
+            open={menu === "open"}
+            onOpenChange={(open) => setMenu(open ? "open" : "closed")}
+            finalFocus={menu !== "navigating"}
+            title="Menu"
+            closeLabel={t.closeMenu}
+            trigger={
+              <IconButton
+                className="menu-button"
+                variant="ghost"
+                aria-label={t.openMenu}
               >
-                <div className="drawer-heading">
-                  <SketchDrawerTitle
-                    style={{ fontSize: "var(--sketch-text-xl)" }}
-                  >
-                    Menu
-                  </SketchDrawerTitle>
-                  <SketchDrawerClose>
-                    <Action
-                      variant="tertiary"
-                      className="icon-link"
-                      aria-label={t.closeMenu}
-                    >
-                      <CloseIcon size={24} />
-                    </Action>
-                  </SketchDrawerClose>
-                </div>
-                <SketchDivider decorative />
-                <nav className="mobile-nav" aria-label={t.mainNav}>
-                  {links}
-                </nav>
-              </SketchDrawer>
-            </div>
-          </div>
+                <HamburgerMenuIcon aria-hidden="true" />
+              </IconButton>
+            }
+          >
+            <nav aria-label={t.mainNav}>{links}</nav>
+          </Popover>
         </div>
-        <SketchDivider className="rule" decorative />
-      </SketchPageContainer>
+      </div>
     </header>
   );
 }

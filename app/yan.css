@@ -1,0 +1,152 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "../components/yan";
+
+@theme inline {
+  --color-yan-background: var(--yan-background);
+  --color-yan-ink: var(--yan-ink);
+  --color-yan-card: var(--yan-card);
+  --color-yan-muted: var(--yan-muted);
+  --color-yan-muted-foreground: var(--yan-muted-foreground);
+  --color-yan-accent: var(--yan-accent);
+  --color-yan-border: var(--yan-border);
+  --color-yan-input: var(--yan-input);
+  --color-yan-ring: var(--yan-ring);
+  --color-yan-sakura: var(--yan-sakura);
+  --color-yan-sakura-edge: var(--yan-sakura-edge);
+  --color-yan-sakura-foreground: var(--yan-sakura-foreground);
+  --color-yan-lavender: var(--yan-lavender);
+  --color-yan-lavender-edge: var(--yan-lavender-edge);
+  --color-yan-lavender-foreground: var(--yan-lavender-foreground);
+  --color-yan-coral: var(--yan-coral);
+  --color-yan-coral-foreground: var(--yan-coral-foreground);
+  --color-yan-mint: var(--yan-mint);
+  --color-yan-mint-edge: var(--yan-mint-edge);
+  --color-yan-mint-foreground: var(--yan-mint-foreground);
+  --color-yan-sky: var(--yan-sky);
+  --color-yan-sky-edge: var(--yan-sky-edge);
+  --color-yan-sky-foreground: var(--yan-sky-foreground);
+  --color-yan-lemon: var(--yan-lemon);
+  --color-yan-lemon-edge: var(--yan-lemon-edge);
+  --color-yan-lemon-foreground: var(--yan-lemon-foreground);
+  --color-yan-peach: var(--yan-peach);
+  --color-yan-peach-edge: var(--yan-peach-edge);
+  --color-yan-peach-foreground: var(--yan-peach-foreground);
+  --color-yan-coral-edge: var(--yan-coral-edge);
+  --color-yan-fx-ink: var(--yan-fx-ink);
+  --color-yan-fx-5: var(--yan-fx-5);
+  --color-yan-fx-4: var(--yan-fx-4);
+  --color-yan-fx-3: var(--yan-fx-3);
+  --color-yan-fx-2: var(--yan-fx-2);
+  --color-yan-fx-1: var(--yan-fx-1);
+}
+
+:root {
+  --yan-background: var(--paper);
+  --yan-ink: var(--ink);
+  --yan-card: var(--surface);
+  --yan-muted: var(--wash);
+  --yan-muted-foreground: var(--muted);
+  --yan-accent: var(--wash);
+  --yan-border: var(--line);
+  --yan-input: var(--rule);
+  --yan-ring: var(--focus);
+  --yan-sakura: oklch(0.8 0.135 355);
+  --yan-sakura-edge: oklch(0.65 0.19 355);
+  --yan-sakura-foreground: oklch(0.3 0.11 355);
+  --yan-lavender: oklch(0.83 0.095 300);
+  --yan-lavender-edge: oklch(0.65 0.15 300);
+  --yan-lavender-foreground: oklch(0.3 0.1 300);
+  --yan-coral: oklch(0.75 0.155 22);
+  --yan-coral-foreground: oklch(0.3 0.1 22);
+  --yan-mint: var(--mint);
+  --yan-mint-edge: var(--mint-edge);
+  --yan-mint-foreground: #103b31;
+  --yan-sky: oklch(0.86 0.08 230);
+  --yan-sky-edge: oklch(0.68 0.12 235);
+  --yan-sky-foreground: oklch(0.32 0.08 240);
+  --yan-lemon: oklch(0.94 0.12 98);
+  --yan-lemon-edge: oklch(0.8 0.14 85);
+  --yan-lemon-foreground: oklch(0.36 0.08 80);
+  --yan-peach: oklch(0.87 0.09 50);
+  --yan-peach-edge: oklch(0.72 0.14 45);
+  --yan-peach-foreground: oklch(0.34 0.09 45);
+  --yan-coral-edge: oklch(0.6 0.18 22);
+  --yan-fx-1: oklch(0.78 0.17 355);
+  --yan-fx-2: oklch(0.76 0.14 300);
+  --yan-fx-3: var(--mint-edge);
+  --yan-fx-4: oklch(0.9 0.15 95);
+  --yan-fx-5: oklch(0.8 0.11 230);
+  --yan-fx-ink: var(--focus);
+}
+
+@keyframes yan-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes yan-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes yan-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes yan-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@utility yan-candy {
+  isolation: isolate;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--yan-c, var(--yan-mint)) 76%, white) 0%,
+    var(--yan-c, var(--yan-mint)) 55%,
+    color-mix(
+        in oklch,
+        var(--yan-c, var(--yan-mint)) 84%,
+        var(--yan-edge, var(--yan-mint-edge))
+      )
+      100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 0 rgb(255 255 255 / 0.8),
+    inset 0 -7px 8px -6px var(--yan-edge, var(--yan-mint-edge)),
+    0 var(--yan-depth, 5px) 0 0 var(--yan-edge, var(--yan-mint-edge)),
+    0 calc(var(--yan-depth, 5px) * 2.8) calc(var(--yan-depth, 5px) * 3.4)
+    calc(var(--yan-depth, 5px) * -1.9) var(--yan-edge, var(--yan-mint-edge));
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2px 9% auto 9%;
+    height: 36%;
+    border-radius: 999px;
+    background-image: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.78),
+      rgb(255 255 255 / 0)
+    );
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+@utility yan-candy-pressed {
+  box-shadow:
+    inset 0 1.5px 0 0 rgb(255 255 255 / 0.6),
+    inset 0 -4px 6px -4px var(--yan-edge, var(--yan-mint-edge)),
+    0 1px 0 0 var(--yan-edge, var(--yan-mint-edge)),
+    0 5px 8px -5px var(--yan-edge, var(--yan-mint-edge));
+}

@@ -10,13 +10,18 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "@fontsource-variable/caveat": "^6.0.0",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "@solar-icons/react": "^2.8.0",
-    "blackchalk": "^0.6.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "next": "16.5.3",
+    "radix-ui": "^1.10.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "^0.188.0",
+    "yahha-ui": "^0.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
@@ -24,6 +29,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
